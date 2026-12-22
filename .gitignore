@@ -1,0 +1,20 @@
+# Secrets and local settings
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Airflow (Docker Compose)
+logs/*
+!logs/.gitkeep
+config/airflow.cfg
+!config/.gitkeep
+
+# Editors / OS
+.vscode/*
+!.vscode/settings.json
+.DS_Store
