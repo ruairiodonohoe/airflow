@@ -1,0 +1,25 @@
+name: Open PR to test
+
+on:
+  push:
+    branches: ["feature/**"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open PR into test and enable auto-merge
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          existing=$(gh pr list --base test --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$existing" ]; then
+            gh pr create --base test --head "$BRANCH" --title "$BRANCH -> test" --body "Opened automatically."
+          fi
+          gh pr merge "$BRANCH" --auto --merge
