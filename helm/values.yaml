@@ -16,3 +16,9 @@ jwtSecretName: my-jwt-secret
 fernetKeySecretName: my-fernet-key
 
 useStandardNaming: true
+
+postgresql:
+  enabled: false
+
+data:
+  metadataSecretName: my-airflow-db
