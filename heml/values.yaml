@@ -1,0 +1,16 @@
+env:
+  - name: AIRFLOW__CORE__LOAD_EXAMPLES
+    value: "False"
+
+dags:
+  persistence:
+    enabled: false
+  gitSync:
+    enabled: true
+    repo: https://github.com/ruairiodonohoe/airflow.git
+    subPath: "dags"
+    recommendedProbeSetting: true
+
+apiSecretKeySecretName: my-api-secret
+jwtSecretName: my-jwt-secret
+fernetKeySecretName: my-fernet-key
