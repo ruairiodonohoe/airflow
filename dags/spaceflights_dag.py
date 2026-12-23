@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from airflow.providers.cncf.kubernetes.operators.pod import KubernetesPodOperator
-from airflow.sdk import dag, task
+from airflow.sdk import dag
 
 # Kedro settings required to run your pipeline
 env = "local"
@@ -26,7 +26,7 @@ conf_source = "" or Path.cwd() / "conf"
 #         else:
 #             session.run(pipeline_names=[pipeline_name], node_names=node_names)
 
-DOCKER_IMAGE = "ghcr.io/ruairiodonohoe/spaceflights:0.1.0"
+DOCKER_IMAGE = "docker.io/ruairiodonohoe/spaceflights:latest"
 KEDRO_ENV = os.environ.get("KEDRO_ENV", "test")
 
 
@@ -53,7 +53,7 @@ def _run_kedro_node(node_name: str) -> KubernetesPodOperator:
     dag_id="spaceflights",
     start_date=datetime(2023, 1, 1),
     max_active_runs=3,
-    schedule="@once",
+    schedule=None,
     catchup=False,
     default_args=dict(
         owner="airflow",
@@ -65,41 +65,32 @@ def _run_kedro_node(node_name: str) -> KubernetesPodOperator:
     ),
 )
 def spaceflights():
-    @task(task_id="create-confusion-matrix-adb01ae6")
     def create_confusion_matrix_adb01ae6():
-        _run_kedro_node(node_name="create_confusion_matrix__adb01ae6")
+        return _run_kedro_node(node_name="create_confusion_matrix__adb01ae6")
 
-    @task(task_id="preprocess-companies-node")
     def preprocess_companies_node():
-        _run_kedro_node(node_name="preprocess_companies_node")
+        return _run_kedro_node(node_name="preprocess_companies_node")
 
-    @task(task_id="preprocess-shuttles-node")
     def preprocess_shuttles_node():
-        _run_kedro_node(node_name="preprocess_shuttles_node")
+        return _run_kedro_node(node_name="preprocess_shuttles_node")
 
-    @task(task_id="compare-passenger-capacity-exp-43c60170")
     def compare_passenger_capacity_exp_43c60170():
-        _run_kedro_node(node_name="compare_passenger_capacity_exp__43c60170")
+        return _run_kedro_node(node_name="compare_passenger_capacity_exp__43c60170")
 
-    @task(task_id="compare-passenger-capacity-go-738187f2")
     def compare_passenger_capacity_go_738187f2():
-        _run_kedro_node(node_name="compare_passenger_capacity_go__738187f2")
+        return _run_kedro_node(node_name="compare_passenger_capacity_go__738187f2")
 
-    @task(task_id="create-model-input-table-node")
     def create_model_input_table_node():
-        _run_kedro_node(node_name="create_model_input_table_node")
+        return _run_kedro_node(node_name="create_model_input_table_node")
 
-    @task(task_id="split-data-node")
     def split_data_node():
-        _run_kedro_node(node_name="split_data_node")
+        return _run_kedro_node(node_name="split_data_node")
 
-    @task(task_id="train-model-node")
     def train_model_node():
-        _run_kedro_node(node_name="train_model_node")
+        return _run_kedro_node(node_name="train_model_node")
 
-    @task(task_id="evaluate-model-node")
     def evaluate_model_node():
-        _run_kedro_node(node_name="evaluate_model_node")
+        return _run_kedro_node(node_name="evaluate_model_node")
 
     tasks = {
         "create-confusion-matrix-adb01ae6": create_confusion_matrix_adb01ae6(),
