@@ -1,8 +1,10 @@
 name: Open PR to test
 
+# Runs after the "CI" workflow finishes
 on:
-  push:
-    branches: ["feature/**"]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -10,16 +12,21 @@ permissions:
 
 jobs:
   open-pr:
+    # Only if CI passed, for a push to a feature/... branch
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      startsWith(github.event.workflow_run.head_branch, 'feature/')
     runs-on: ubuntu-latest
     steps:
-      - name: Open PR into test and enable auto-merge
+      - name: Open PR into test, merge it, delete the branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
-          BRANCH: ${{ github.ref_name }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
         run: |
           existing=$(gh pr list --base test --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
           if [ -z "$existing" ]; then
-            gh pr create --base test --head "$BRANCH" --title "$BRANCH -> test" --body "Opened automatically."
+            gh pr create --base test --head "$BRANCH" --title "$BRANCH -> test" --body "CI passed - merging into test."
           fi
-          gh pr merge "$BRANCH" --auto --merge
+          gh pr merge "$BRANCH" --merge --delete-branch
