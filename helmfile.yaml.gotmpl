@@ -1,0 +1,18 @@
+repositories:
+  - name: apache-airflow
+    url: https://airflow.apache.org
+
+environments:
+  test: {}
+  prod: {}
+
+---
+releases:
+  - name: airflow-{{ .Environment.Name }}
+    namespace: airflow-{{ .Environment.Name }}
+    chart: apache-airflow/airflow
+    version: 1.22.0
+    timeout: 900
+    values:
+      - helm/values.yaml
+      - helm/values-{{ .Environment.Name }}.yaml
