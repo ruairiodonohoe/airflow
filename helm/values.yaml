@@ -1,6 +1,6 @@
 env:
   - name: AIRFLOW__CORE__LOAD_EXAMPLES
-    value: "False"
+    value: "false"
 
 dags:
   persistence:
@@ -14,3 +14,5 @@ dags:
 apiSecretKeySecretName: my-api-secret
 jwtSecretName: my-jwt-secret
 fernetKeySecretName: my-fernet-key
+
+useStandardNaming: true
