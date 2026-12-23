@@ -1,0 +1,3 @@
+dags:
+  gitSync:
+    branch: test
